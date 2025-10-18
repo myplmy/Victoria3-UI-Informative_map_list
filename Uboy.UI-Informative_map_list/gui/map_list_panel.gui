@@ -1,3 +1,11 @@
+### Uboy.UI.Informative_map_list
+using uboy_ui_informative_map_list.gui
+
+@uboy_ui_maplist_dense_height = 45
+@uboy_ui_maplist_dense_height_minus_2 = 43
+@uboy_ui_maplist_dense_height_plus_5 = 50
+### Uboy.UI.Informative_map_list END
+
 # COPY-PASTED FOR NOW
 @panel_width_minus_10 = 530			# used to be 450
 @panel_width = 540  				# used to be 460
@@ -151,7 +159,10 @@ types map_list_panel_types {
 	}
 
 	type map_list_panel_item_interaction = widget {
-		size = { @panel_width 40 }
+        ### Uboy.UI-Informative_map_list MODIFIED
+        #size = { @panel_width 40 }		
+        size = { @panel_width @uboy_ui_maplist_dense_height }
+        ### Uboy.UI-Informative_map_list MODIFIED END
 
 		block "itemvisibility" {}
 
@@ -160,7 +171,10 @@ types map_list_panel_types {
 				name = "map_list_status_bg"
 				texture = "gfx/interface/map_list/map_list_status_bg.dds"
 				framesize = { 600 80 }
-				size = { 600 40 }
+                ### Uboy.UI-Informative_map_list MODIFIED
+                #size = { 600 40 }
+				size = { 600 @uboy_ui_maplist_dense_height_plus_5 }
+                ### Uboy.UI-Informative_map_list MODIFIED END
 				alpha = 0.8
 				position = { -5 0 }
 				frame = "[MapListOption.GetBackgroundStatusFrame]"
@@ -1095,7 +1109,10 @@ types map_list_panel_types {
 		}
 
 		blockoverride "name_button_size" {
-			size = { 120 40 }
+            ###Uboy.UI-Informative_map_list MODIFIED
+			#size = { 120 40 }
+            size = { 120 @uboy_ui_maplist_dense_height }
+            ###Uboy.UI-Informative_map_list MODIFIED END
 		}
 
 		blockoverride "name_button_properties" {
@@ -1152,7 +1169,10 @@ types map_list_panel_types {
 				using = tooltip_above
 
 				textbox = {
-					size = { 58 23 }
+                    ### Uboy.UI.informative_map_list MODIFIED 
+                    #size = { 58 23 }
+                    size = { 35 23 }
+                    ### Uboy.UI.informative_map_list MODIFIED END
 					align = nobaseline
 					text = "BUILDING_SIZE"
 					elide = right
@@ -1161,12 +1181,18 @@ types map_list_panel_types {
 				}
 
 				widget = {
-					size = { 58 5 }
+                    ### Uboy.UI.informative_map_list MODIFIED 
+                    #size = { 58 5 }
+                    size = { 35 5 }
+                    ### Uboy.UI.informative_map_list MODIFIED END
 					visible = "[And(Building.IsActive, NotEqualTo_CFixedPoint(Building.GetEmploymentPercentage, '(CFixedPoint)1'))]"
 
 					default_progressbar_horizontal = {
 						tooltip = "TOOLTIP_BUILDING_EMPLOYMENT"
-						size = { 58 2 }
+                        ### Uboy.UI.informative_map_list MODIFIED 
+						#size = { 58 2 }
+						size = { 35 2 }
+                        ### Uboy.UI.informative_map_list MODIFIED  END
 						parentanchor = bottom
 
 						blockoverride "values" {
@@ -1182,7 +1208,11 @@ types map_list_panel_types {
 			textbox = {
 				datacontext = "[MapListOption.GetBuildingData.GetState]"
 				margin = { 5 0 }
-				size = { 85 25 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 85 25 }
+				size = { 78 @uboy_ui_maplist_dense_height }
+                fontsize = 16
+                ### Uboy.UI.informative_map_list MODIFIED END
 				align = right|nobaseline
 				text = "MAP_LIST_STATE_AVAILABLE_LABOR"
 				parentanchor = vcenter
@@ -1195,7 +1225,11 @@ types map_list_panel_types {
 			textbox = {
 				datacontext = "[MapListOption.GetBuildingData.GetState]"
 				margin = { 5 0 }
-				size = { 85 25 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 85 25 }
+				size = { 78 @uboy_ui_maplist_dense_height }
+                fontsize = 16
+                ### Uboy.UI.informative_map_list MODIFIED END
 				align = right|nobaseline
 				text = "[State.GetNumSubsistenceWorkingAdults|Dv] [SelectLocalization(State.HasInsufficientQualificationsForAvailablePositions, '@red_cross!', '@green_checkmark!')]"
 				parentanchor = vcenter
@@ -1208,7 +1242,11 @@ types map_list_panel_types {
 			textbox = {
 				datacontext = "[MapListOption.GetBuildingData.GetState]"
 				margin = { 5 0 }
-				size = { 85 25 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 85 25 }
+				size = { 78 @uboy_ui_maplist_dense_height }
+                fontsize = 16
+                ### Uboy.UI.informative_map_list MODIFIED END
 				align = right|nobaseline
 				raw_text = "#variable [State.GetNumUnemployedWorkingAdults|D]#! [SelectLocalization(State.HasInsufficientQualificationsForAvailablePositions, '@red_cross!', '@green_checkmark!')]"
 				parentanchor = vcenter
@@ -1220,7 +1258,10 @@ types map_list_panel_types {
 			textbox = {
 				margin = { 5 0 }
 				margin_right = 5
-				size = { 60 25 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 60 25 }
+				size = { 40 @uboy_ui_maplist_dense_height }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				align = right|nobaseline
 				datacontext = "[MapListOption.GetBuildingData.GetState]"
 				raw_text = "#v [State.GetInfrastructureBalance|0+=]#!"
@@ -1231,12 +1272,18 @@ types map_list_panel_types {
 			}
 
 			widget = {
-				size = { 105 25 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+				#size = { 105 25 }
+                size = { 105 @uboy_ui_maplist_dense_height }
+                ### Uboy.UI.informative_map_list MODIFIED 
 				visible = "[MapListOption.GetBuildingData.GetBuilding.GetBuildingType.IsMilitaryBuilding]"
 				parentanchor = vcenter
 				textbox = {
 					margin = { 5 0 }
-					size = { 105 25 }
+                    ### Uboy.UI.informative_map_list MODIFIED 
+                    #size = { 105 25 }
+                    size = { 105 @uboy_ui_maplist_dense_height }
+                    ### Uboy.UI.informative_map_list MODIFIED 
 					align = right|nobaseline
 					datacontext = "[MapListOption.AccessBuildingData.AccessBuilding]"
 					datacontext = "[MapListOption.AccessBuildingData.GetMilitaryFormation]"
@@ -1250,7 +1297,10 @@ types map_list_panel_types {
 
 				textbox = {
 					margin = { 5 0 }
-					size = { 105 25 }
+                    ### Uboy.UI.informative_map_list MODIFIED 
+                    #size = { 105 25 }
+                    size = { 105 @uboy_ui_maplist_dense_height }
+                    ### Uboy.UI.informative_map_list MODIFIED 
 					align = right|nobaseline
 					datacontext = "[MapListOption.AccessBuildingData.AccessBuilding]"
 					datacontext = "[MapListOption.AccessBuildingData.GetMilitaryFormation]"
@@ -1273,7 +1323,10 @@ types map_list_panel_types {
 					}
 
 					blockoverride "productivity_info_text_style" {
-						size = { 70 25 }
+                        ### Uboy.UI.informative_map_list MODIFIED 
+                        #size = { 70 25 }
+                        size = { 60 @uboy_ui_maplist_dense_height }
+                        ### Uboy.UI.informative_map_list MODIFIED END
 						margin = { 5 0 }
 						margin_right = 10
 						align = right|nobaseline
@@ -1286,7 +1339,12 @@ types map_list_panel_types {
 					visible = "[Not(ObjectsEqual(Building.GetBuildingType, GetBuildingType('building_trade_center').Self))]"
 					margin = { 5 0 }
 					margin_right = 10
-					size = { 80 25 }
+                    ### Uboy.UI.informative_map_list MODIFIED 
+                    #size = { 80 25 }
+                    size = { 65 @uboy_ui_maplist_dense_height }
+                    fontsize = 16
+                    fontsize_min = 12
+                    ### Uboy.UI.informative_map_list MODIFIED END
 					align = right|nobaseline
 					datacontext = "[MapListOption.GetBuildingData.GetBuilding]"
 					raw_text = "#v [Building.GetBuildingType.GetExpansionRevenueImpact(Building.Self, Building.GetState)|K+=]#!"
@@ -1300,7 +1358,11 @@ types map_list_panel_types {
 					visible = "[ObjectsEqual(Building.GetBuildingType, GetBuildingType('building_trade_center').Self)]"
 					margin = { 5 0 }
 					margin_right = 10
-					size = { 80 25 }
+                    ### Uboy.UI.informative_map_list MODIFIED 
+                    #size = { 80 25 }
+                    size = { 65 @uboy_ui_maplist_dense_height }
+                    fontsize = 16
+                    ### Uboy.UI.informative_map_list MODIFIED END
 					align = right|nobaseline
 					datacontext = "[MapListOption.GetBuildingData.GetBuilding]"
 					datacontext = "[MapListOption.GetBuildingData.GetBuilding.GetState]"
@@ -1311,11 +1373,54 @@ types map_list_panel_types {
 				}
 			}
 
+            ### Uboy.UI.informative_map_list
+
+            flowcontainer = {
+                datacontext = "[MapListOption.AccessBuildingData.AccessState]"
+                #visible = "[Not(IsDataModelEmpty(State.AccessStateRegion.AccessTraits))]"
+                spacing = 5
+                margin_top = 2.5
+                direction = horizontal
+                #righttoleft = yes
+                dynamicgridbox={
+                    size = {75 @uboy_ui_maplist_dense_height}
+                    min_width = 75
+                    max_width = 75
+                    datamodel = "[State.AccessStateRegion.AccessTraits]"
+                    datamodel_wrap = 3
+                    flipdirection = yes
+                    item = {
+                        icon = {
+                            size = { 20 20 }
+                            tooltip = TOOLTIP_STATE_TRAIT
+                            #onmousehierarchyenter = "[AccessHighlightManager.HighlightStateTrait(StateTrait.Self)]"
+                            #onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+                            alwaystransparent = no
+                            texture = "[StateTrait.GetTexture]"
+                        }
+                    }
+                }
+            }
+			#textbox = {
+			#	margin = { 5 0 }
+			#	margin_right = 5
+			#	size = { 70 25 }
+			#	align = left|nobaseline
+			#	datacontext = "[MapListOption.GetBuildingData.GetBuilding]"
+			#	raw_text = "#v [Building.GetState.GetStateRegion.GetStrategicRegion.GetName]#!"
+			#	parentanchor = vcenter
+			#	elide = right
+			#	#visible = "[MapListOption.GetBuildingData.GetBuilding.GetBuildingType.IsMilitaryBuilding]"
+			#}
+            ###  Uboy.UI.informative_map_list END
 
 			textbox = {
 				margin = { 5 0 }
 				margin_right = 5
-				size = { 105 25 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 105 25 }
+                size = { 105 @uboy_ui_maplist_dense_height }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				align = right|nobaseline
 				datacontext = "[MapListOption.GetBuildingData.GetBuilding]"
 				raw_text = "#v [Building.GetState.GetStateRegion.GetStrategicRegion.GetName]#!"
@@ -2001,7 +2106,10 @@ types map_list_panel_types {
 		sort_button = {
 			align = hcenter|nobaseline
 			tooltip = "BUILDING_LEVEL_HEADER_TOOLTIP"
-			size = { 70 20 }
+			### Uboy.UI.informative_map_list MODIFIED 
+            #size = { 70 20 }
+            size = { 50 20 }
+            ### Uboy.UI.informative_map_list MODIFIED END
 			onclick = "[MapListPanel.Sort('size')]"
 			icon = {
 				texture = "gfx/interface/buttons/sort_button_icons/sort_icon_size.dds"
@@ -2016,7 +2124,10 @@ types map_list_panel_types {
 			align = hcenter|nobaseline
 			text = "BUILDING_MAP_LIST_PANEL_AVAILABLE_LABOR_HEADER"
 			tooltip = "BUILDING_MAP_LIST_PANEL_AVAILABLE_LABOR_HEADER_TOOLTIP"
-			size = { 85 20 }
+			### Uboy.UI.informative_map_list MODIFIED 
+            #size = { 85 20 }
+            size = { 75 20 }
+            ### Uboy.UI.informative_map_list MODIFIED END
 			onclick = "[MapListPanel.Sort('jobseekers')]"
 			visible = "[GetVariableSystem.HasValue('show_jobseekers', 'true')]"
 		}
@@ -2025,7 +2136,10 @@ types map_list_panel_types {
 		sort_button = {
 			align = hcenter|nobaseline
 			text = "peasants_no_icon"
-			size = { 85 20 }
+			### Uboy.UI.informative_map_list MODIFIED 
+            #size = { 85 20 }
+            size = { 75 20 }
+            ### Uboy.UI.informative_map_list MODIFIED END
 			onclick = "[MapListPanel.Sort('peasants')]"
 			visible = "[Not(GetVariableSystem.HasValue('hide_peasants', 'true'))]"
 		}
@@ -2034,7 +2148,10 @@ types map_list_panel_types {
 		sort_button = {
 			align = hcenter|nobaseline
 			text = "concept_unemployed"
-			size = { 85 20 }
+			### Uboy.UI.informative_map_list MODIFIED 
+            #size = { 85 20 }
+            size = { 75 20 }
+            ### Uboy.UI.informative_map_list MODIFIED END
 			onclick = "[MapListPanel.Sort('unemployed')]"
 			visible = "[GetVariableSystem.HasValue('show_unemployed', 'true')]"
 		}
@@ -2042,7 +2159,10 @@ types map_list_panel_types {
 		sort_button = {
 			align = hcenter|nobaseline
 			tooltip = "BUILDING_MAP_LIST_PANEL_INFRASTRUCTURE_HEADER_TOOLTIP"
-			size = { 60 20 }
+            ### Uboy.UI.informative_map_list MODIFIED 
+            #size = { 60 20 }
+            size = { 40 20 }
+            ### Uboy.UI.informative_map_list MODIFIED END
 			onclick = "[MapListPanel.Sort('infrastructure_balance')]"
 			visible = "[Not(MapListBuildingPanel.GetBuildingType.IsMilitaryBuilding)]"
 
@@ -2070,7 +2190,10 @@ types map_list_panel_types {
 				
 				align = hcenter|nobaseline
 				tooltip = "BUILDING_PROFITABILITY_HEADER_TOOLTIP"
-				size = { 70 20 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 70 20 }
+                size = { 60 20 }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				onclick = "[MapListPanel.Sort('profitability')]"
 				
 				icon = {
@@ -2085,7 +2208,10 @@ types map_list_panel_types {
 				align = hcenter|nobaseline
 				text = "concept_tax"
 				tooltip = "BUILDING_TAXATION_CAPACITY_HEADER_TOOLTIP"
-				size = { 70 20 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 70 20 }
+                size = { 60 20 }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				onclick = "[MapListPanel.Sort('tax_capacity_balance')]"
 				visible = "[ObjectsEqual(MapListBuildingPanel.GetBuildingType, GetBuildingType('building_government_administration').Self)]"
 			}
@@ -2101,7 +2227,10 @@ types map_list_panel_types {
 				}
 
 				tooltip = "TRADE_CAPACITY_EXPLAINER"
-				size = { 70 20 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 70 20 }
+                size = { 60 20 }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				onclick = "[MapListPanel.Sort('trade_capacity_balance')]"
 				visible = "[ObjectsEqual(MapListBuildingPanel.GetBuildingType, GetBuildingType('building_trade_center').Self)]"
 			}			
@@ -2111,7 +2240,10 @@ types map_list_panel_types {
 				align = hcenter|nobaseline
 				text = "BUILDING_MAP_LIST_PANEL_PROFIT_IMPACT_HEADER"
 				tooltip = "BUILDING_MAP_LIST_PANEL_PROFIT_IMPACT_TOOLTIP"
-				size = { 80 20 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 80 20 }
+                size = { 65 20 }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				onclick = "[MapListPanel.Sort('profit_impact')]"
 			}
 			
@@ -2127,7 +2259,10 @@ types map_list_panel_types {
 				}				
 				
 				tooltip = "TRADE_POTENTIAL_EXPLAINER"
-				size = { 80 20 }
+                ### Uboy.UI.informative_map_list MODIFIED 
+                #size = { 80 20 }
+                size = { 65 20 }
+                ### Uboy.UI.informative_map_list MODIFIED END
 				onclick = "[MapListPanel.Sort('trade_potential')]"
 			}
 		}
@@ -2139,6 +2274,16 @@ types map_list_panel_types {
 			onclick = "[MapListPanel.Sort('strategic_region')]"
 			visible = "[MapListBuildingPanel.GetBuildingType.IsMilitaryBuilding]"
 		}
+
+        ### Uboy.UI.informative_map_list
+		sort_button = {
+			align = hcenter|nobaseline
+			text = "TRAITS"
+            tooltip = "SORT_TRAITS_TOOLTIP"
+			size = { 70 20 }
+			onclick = "[MapListPanel.Sort('traits')]"
+		}
+        ###  Uboy.UI.informative_map_list END
 
 		sort_button = {
 			align = hcenter|nobaseline
