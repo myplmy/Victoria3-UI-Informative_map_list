@@ -1,0 +1,581 @@
+types Uboy_UI_Informative_map_list_types {
+
+	# ========================================
+	# UTILITY TYPES (바닐라에 없음)
+	# ========================================
+
+	type button_checkbox_icon = button_group {
+		using = tooltip_se
+		block "sound" {
+			using = check_button_sound
+		}
+
+        flowcontainer = {
+            spacing = 7
+
+            button_checkbox = {
+                block "checkbox" {
+                }
+            }
+
+			button = {
+				parentanchor = vcenter
+				align = nobaseline
+				block "icon" {
+					texture = "gfx/interface/icons/state_status_icons/has_construction.dds"
+				}
+				size = { 25 25 }
+			}
+
+            text_single = {
+                parentanchor = vcenter
+                align = nobaseline
+                default_format = "#clickable"
+
+				 block "text" {
+
+				 }
+            }
+
+        }
+    }
+
+	type construction_filters = flowcontainer {
+		direction = vertical
+
+		section_header_button = {
+			blockoverride "left_text" {
+				text = "FILTERS"
+				fontsize_min = 12
+				elide = right
+			}
+
+			blockoverride "right_text" {
+				section_header_right_text = {
+					text = "CURRENT_CONSTRUCTION_FILTER_DESC"
+				}
+			}
+
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle( 'construction_interaction_filters' )]"
+			}
+
+			blockoverride "onclick_showmore" {
+				visible = "[Not(GetVariableSystem.Exists( 'construction_interaction_filters' ))]"
+			}
+
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists( 'construction_interaction_filters' )]"
+			}
+		}
+
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists( 'construction_interaction_filters' )]"
+			minimumsize = { 554 -1 }
+			parentanchor = hcenter
+			spacing = 10
+			margin_bottom = 10
+
+			background = {
+				using = dark_area
+			}
+
+			flowcontainer = {
+				direction = vertical
+
+				textbox = {
+					multiline = yes
+					size = { 95 60 }
+					text = "LOCATION"
+					align = right|nobaseline
+					margin_right = 10
+					margin_left = 10
+				}
+
+				textbox = {
+					multiline = yes
+					size = { 95 60 }
+					text = "LIST_ITEM"
+					align = right|nobaseline
+					margin_right = 10
+					margin_left = 10
+				}
+
+				textbox = {
+					multiline = yes
+					size = { 95 60 }
+					text = "WORKFORCE"
+					align = right|nobaseline
+					margin_right = 10
+					margin_left = 10
+				}
+			}
+
+			vertical_divider = {}
+
+			flowcontainer = {
+				direction = vertical
+				margin_top = 10
+				spacing = 20
+				margin_left = 10
+
+				flowcontainer = {
+					spacing = 5
+
+					filter_button = {
+						visible = "[Not(MapListBuildingPanel.HasFilter('all'))]"
+						size = { 132 40 }
+						tooltip = "LOCATION_FILTER_ALL"
+						using = tooltip_above
+
+						blockoverride "text" {
+							text = "ALL"
+						}
+
+						blockoverride "onclick" {
+							onclick = "[MapListBuildingPanel.SetFilter('all')]"
+						}
+					}
+
+					filter_background_selected = {
+						visible = "[MapListBuildingPanel.HasFilter('all')]"
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "ALL"
+						}
+					}
+
+					filter_button = {
+						visible = "[Not(MapListBuildingPanel.HasFilter('domestic'))]"
+						size = { 132 40 }
+						tooltip = "LOCATION_FILTER_DOMESTIC"
+						using = tooltip_above
+
+						blockoverride "text" {
+							text = "DOMESTIC"
+						}
+
+						blockoverride "onclick" {
+							onclick = "[MapListBuildingPanel.SetFilter('domestic')]"
+						}
+					}
+
+					filter_background_selected = {
+						visible = "[MapListBuildingPanel.HasFilter('domestic')]"
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "DOMESTIC"
+						}
+					}
+
+					filter_button = {
+						visible = "[Not(MapListBuildingPanel.HasFilter('abroad'))]"
+						size = { 132 40 }
+						tooltip = "LOCATION_FILTER_ABROAD"
+						using = tooltip_above
+
+						blockoverride "text" {
+							text = "ABROAD"
+						}
+
+						blockoverride "onclick" {
+							onclick = "[MapListBuildingPanel.SetFilter('abroad')]"
+						}
+					}
+
+					filter_background_selected = {
+						visible = "[MapListBuildingPanel.HasFilter('abroad')]"
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "ABROAD"
+						}
+					}
+				}
+
+				flowcontainer = {
+					filter_button = {
+						size = { 410 40 }
+
+						blockoverride "text" {
+							text = "CONSTRUCTION_CONDENSED_OR_FULL"
+						}
+
+						blockoverride "onclick" {
+							onclick = "[GetVariableSystem.Toggle('construction_list_toggle_full_or_condensed')]"
+						}
+					}
+				}
+
+				flowcontainer = {
+					spacing = 5
+
+					filter_button = {
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "peasants_no_icon"
+						}
+
+						visible = "[And(Not(GetVariableSystem.HasValue('hide_peasants', 'false')), GetVariableSystem.Exists('hide_peasants'))]"
+
+						blockoverride "onclick" {
+							onclick = "[GetVariableSystem.Set('hide_peasants', 'false')]"
+							onclick = "[GetVariableSystem.Set('show_unemployed', 'false')]"
+							onclick = "[GetVariableSystem.Set('show_jobseekers', 'false')]"
+						}
+					}
+
+					filter_background_selected = {
+						visible = "[Not(GetVariableSystem.HasValue('hide_peasants', 'true'))]"
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "peasants_no_icon"
+						}
+					}
+					
+					filter_button = {
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "concept_jobseekers"
+						}
+
+						visible = "[Or(GetVariableSystem.HasValue('show_jobseekers', 'false'), Not(GetVariableSystem.Exists('show_jobseekers')))]"
+
+						blockoverride "onclick" {
+							onclick = "[GetVariableSystem.Set('hide_peasants', 'true')]"
+							onclick = "[GetVariableSystem.Set('show_unemployed', 'false')]"
+							onclick = "[GetVariableSystem.Set('show_jobseekers', 'true')]"
+						}
+					}
+
+					filter_background_selected = {
+						visible = "[GetVariableSystem.HasValue('show_jobseekers', 'true')]"
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "concept_jobseekers"
+						}
+					}
+
+					filter_button = {
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "concept_unemployed"
+						}
+
+						visible = "[Or(GetVariableSystem.HasValue('show_unemployed', 'false'), Not(GetVariableSystem.Exists('show_unemployed')))]"
+
+						blockoverride "onclick" {
+							onclick = "[GetVariableSystem.Set('hide_peasants', 'true')]"
+							onclick = "[GetVariableSystem.Set('show_unemployed', 'true')]"
+							onclick = "[GetVariableSystem.Set('show_jobseekers', 'false')]"
+						}
+					}
+
+					filter_background_selected = {
+						visible = "[GetVariableSystem.HasValue('show_unemployed', 'true')]"
+						size = { 132 40 }
+
+						blockoverride "text" {
+							text = "concept_unemployed"
+						}
+					}
+				}
+			}
+		}
+
+		widget = {
+			visible = "[GetVariableSystem.Exists( 'construction_interaction_filters' )]"
+			size = { 5 5 }
+		}
+	}
+
+	# ========================================
+	# STATE MAIN TYPES - Single Value Panels
+	# ========================================
+
+	type state_population_map_list_panel = state_map_list_one_value {
+		name = "state_population_map_list_panel"
+
+		blockoverride "shown_on_map_header" {
+			text = "POPULATION"
+			onclick = "[MapListPanel.Sort('population')]"
+		}
+		blockoverride "shown_on_map_value" {
+			text = "[State.GetPopulationSize|Kv]"
+			tooltip = "TOOLTIP_STATE_POPULATION"
+		}
+	}
+
+	type state_literacy_map_list_panel = state_map_list_one_value {
+		name = "state_literacy_map_list_panel"
+
+		blockoverride "shown_on_map_header" {
+			text = "concept_literacy"
+			onclick = "[MapListPanel.Sort('literacy')]"
+		}
+		blockoverride "shown_on_map_value" {
+			text = "[State.GetLiteracy|%1v]"
+			tooltip = "STATE_LITERACY"
+		}
+	}
+
+	type state_production_map_list_panel = state_map_list_one_value {
+		name = "state_production_map_list_panel"
+
+		blockoverride "shown_on_map_header" {
+			text = "GDP_CONTRIBUTION"
+			onclick = "[MapListPanel.Sort('gdp_contribution')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "@money![State.GetGDPContribution|Dv]"
+			tooltip = "CURRENT_GDP_STATE"
+		}
+	}
+
+	type state_gdp_map_list_panel = state_map_list_one_value {
+		name = "state_gdp_map_list_panel"
+
+		blockoverride "shown_on_map_header" {
+			text = "GDP_CONTRIBUTION"
+			onclick = "[MapListPanel.Sort('gdp_contribution')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "@money![State.GetGDPContribution|Dv]"
+			tooltip = "CURRENT_GDP_STATE"
+		}
+	}
+
+	type state_gdp_nationally_map_list_panel = state_map_list_one_value {
+		name = "state_gdp_nationally_map_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[ObjectsEqual(MapListOption.GetStateData.GetState.GetOwner, GetPlayer.Self)]"
+		}
+
+		blockoverride "shown_on_map_header" {
+			text = "GDP_CONTRIBUTION"
+			onclick = "[MapListPanel.Sort('gdp_contribution')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "@money![State.GetGDPContribution|Dv]"
+			tooltip = "CURRENT_GDP_STATE"
+		}
+	}
+
+	type state_gdp_ownership_ratio_map_list_panel = state_map_list_one_value {
+		name = "state_gdp_ownership_ratio_map_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[Or(ObjectsEqual(MapListOption.GetStateData.GetState.GetOwner,GetPlayer.Self), GreaterThan_CFixedPoint(MapListOption.GetStateData.GetState.GetGdpRatioOwnedBy(GetPlayer.Self),'(CFixedPoint)0'))]"
+		}
+
+		blockoverride "shown_on_map_header" {
+			text = "GDP_CONTRIBUTION"
+			onclick = "[MapListPanel.Sort('gdp_contribution')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "[State.GetGdpRatioOwnedBy(GetPlayer.Self)|%0v]"
+			tooltip = "[State.GetGdpRatioOwnedByDesc(GetPlayer.Self)]"
+		}
+	}
+
+	type state_radicals_map_list_panel = state_map_list_one_value {
+		name = "state_radicals_map_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[ObjectsEqual(MapListOption.GetStateData.GetState.GetOwner, GetPlayer.Self)]"
+		}
+		
+		blockoverride "header_close_button" {
+			onclick = "[MapListPanelManager.CloseCurrentPanel]"
+		}
+		
+		blockoverride "shown_on_map_header" {
+			text = "concept_radicals"
+			onclick = "[MapListPanel.Sort('radicals')]"
+		}
+		
+		blockoverride "shown_on_map_value" {
+			text = "[State.GetNumRadicals|-d]"
+		}
+	}
+
+	type state_loyalists_map_list_panel = state_map_list_one_value {
+		name = "state_loyalists_map_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[ObjectsEqual(MapListOption.GetStateData.GetState.GetOwner, GetPlayer.Self)]"
+		}
+		
+		blockoverride "header_close_button" {
+			onclick = "[MapListPanelManager.CloseCurrentPanel]"
+		}
+		
+		blockoverride "shown_on_map_header" {
+			text = "concept_loyalists"
+			onclick = "[MapListPanel.Sort('loyalists')]"
+		}
+		
+		blockoverride "shown_on_map_value" {
+			text = "[State.GetNumLoyalists|+d]"
+		}
+	}
+
+	type state_migration_pull_list_panel = state_map_list_one_value {
+		name = "state_migration_pull_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[ObjectsEqual(MapListOption.GetStateData.GetState.GetOwner, GetPlayer.Self)]"
+		}
+
+		blockoverride "shown_on_map_header" {
+			text = "concept_migration_pull"
+			onclick = "[MapListPanel.Sort('migration_pull')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "#v [State.GetMigrationLabel]#!"
+			tooltip = "MIGRATION_PULL_DESC"
+		}
+	}
+
+	type state_mass_migration_pull_list_panel = state_map_list_one_value {
+		name = "state_mass_migration_pull_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[State.IsEligibleForMassMigration]"
+		}
+
+		blockoverride "shown_on_map_header" {
+			text = "concept_migration_pull"
+			onclick = "[MapListPanel.Sort('migration_pull')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "#v [State.GetMigrationLabel]#!"
+			tooltip = "MIGRATION_PULL_DESC"
+		}
+	}
+
+	type state_migration_list_panel = state_map_list_one_value {
+		name = "state_migration_list_panel"
+
+		blockoverride "shown_on_map_header" {
+			text = "concept_weekly_migration"
+			onclick = "[MapListPanel.Sort('migration')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "#v [State.GetWeeklyPopNetMigration|D=+]#!"
+			tooltip = "TOOLTIP_STATE_MIGRATION"
+		}
+	}
+
+	type state_standard_of_living_map_list_panel = state_map_list_one_value {
+		name = "state_standard_of_living_map_list_panel"
+
+		blockoverride "shown_on_map_header" {
+			text = "concept_sol"
+			onclick = "[MapListPanel.Sort('standard_of_living')]"
+		}
+		blockoverride "shown_on_map_value" {
+			raw_text = "[LabelingHelper.GetLabelForStandardOfLivingCFixedPoint(State.GetAverageStandardOfLivingAll)|v] ([State.GetAverageStandardOfLivingAll|v1])"
+			tooltip = "NUM_SOL"
+		}
+	}
+
+	type state_culture_map_list_panel = map_list_panel {
+		name = "state_culture_map_list_panel"
+
+		blockoverride "header_close_button" {
+			onclick = "[MapListPanelManager.CloseCurrentPanel]"
+		}
+
+		blockoverride "headers" {
+			sort_button = {
+				align = left|nobaseline
+				text = "CULTURE"
+				size = { 240 20 }
+				onclick = "[MapListPanel.Sort('name')]"
+			}
+			sort_button = {
+				align = hcenter|nobaseline
+				size = { 150 20 }
+				raw_text = "##1 [concept_culture]"
+			}
+			sort_button = {
+				align = hcenter|nobaseline
+				size = { 150 20 }
+				raw_text = "##2 [concept_culture]"
+			}
+		}
+
+		blockoverride "values" {
+			textbox = {
+				margin = { 5 0 }
+				size = { 240 25 }
+				align = left|nobaseline
+				text = "[MapListOption.GetStateData.GetState.GetOwner.GetFlagTextIcon]  [MapListOption.GetStateData.GetState.GetName]"
+				parentanchor = vcenter
+				elide = right
+			}
+
+			textbox = {
+				datacontext = "[MapListOption.GetStateData.GetState]"
+				margin = { 5 0 }
+				size = { 140 25 }
+				align = right|nobaseline
+				parentanchor = vcenter
+				elide = right
+				text = "[State.GetPopCultureDescByIndex('(int32)0')]"
+				tooltip = "[State.GetPopCultureDesc]"
+			}
+
+			textbox = {
+				datacontext = "[MapListOption.GetStateData.GetState]"
+				margin = { 5 0 }
+				size = { 150 25 }
+				align = right|nobaseline
+				parentanchor = vcenter
+				elide = right
+				text = "[State.GetPopCultureDescByIndex('(int32)1')]"
+				tooltip = "[State.GetPopCultureDesc]"
+			}
+		}
+
+		blockoverride "interaction" {
+			datacontext = "[MapListOption.AccessStateData.AccessState]"
+			onclick = "[InformationPanelBar.OpenStatePanel(State.AccessSelf)]"
+			onrightclick = "[RightClickMenuManager.ShowForState(State.AccessSelf)]"
+			onmousehierarchyenter = "[AccessHighlightManager.HighlightState(State.Self)]"
+			onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+		}
+	}
+
+	# ========================================
+	# COUNTRY MAIN TYPES
+	# ========================================
+
+	type country_mass_migration_pull_list_panel = country_map_list_one_value {
+		name = "country_mass_migration_pull_list_panel"
+
+		blockoverride "itemvisibility" {
+			visible = "[Not(Country.IsColonizable)]"
+		}
+
+		blockoverride "shown_on_map_header" {
+			text = "concept_mass_migration_pull"
+			onclick = "[MapListPanel.Sort('country_migration_pull')]"
+		}
+
+		blockoverride "shown_on_map_value" {
+			raw_text = "#v [Country.GetLimitedMassMigrationCountryAttraction|1]#!"
+			tooltip = "[Country.GetMassMigrationAttractionDesc]"
+		}
+	}
+
+}

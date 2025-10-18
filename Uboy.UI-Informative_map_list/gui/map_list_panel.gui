@@ -1109,10 +1109,10 @@ types map_list_panel_types {
 		}
 
 		blockoverride "name_button_size" {
-            ###Uboy.UI-Informative_map_list MODIFIED
+            ### Uboy.UI-Informative_map_list MODIFIED
 			#size = { 120 40 }
             size = { 120 @uboy_ui_maplist_dense_height }
-            ###Uboy.UI-Informative_map_list MODIFIED END
+            ### Uboy.UI-Informative_map_list MODIFIED END
 		}
 
 		blockoverride "name_button_properties" {
@@ -1374,45 +1374,8 @@ types map_list_panel_types {
 			}
 
             ### Uboy.UI.informative_map_list
-
-            flowcontainer = {
-                datacontext = "[MapListOption.AccessBuildingData.AccessState]"
-                #visible = "[Not(IsDataModelEmpty(State.AccessStateRegion.AccessTraits))]"
-                spacing = 5
-                margin_top = 2.5
-                direction = horizontal
-                #righttoleft = yes
-                dynamicgridbox={
-                    size = {75 @uboy_ui_maplist_dense_height}
-                    min_width = 75
-                    max_width = 75
-                    datamodel = "[State.AccessStateRegion.AccessTraits]"
-                    datamodel_wrap = 3
-                    flipdirection = yes
-                    item = {
-                        icon = {
-                            size = { 20 20 }
-                            tooltip = TOOLTIP_STATE_TRAIT
-                            #onmousehierarchyenter = "[AccessHighlightManager.HighlightStateTrait(StateTrait.Self)]"
-                            #onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
-                            alwaystransparent = no
-                            texture = "[StateTrait.GetTexture]"
-                        }
-                    }
-                }
-            }
-			#textbox = {
-			#	margin = { 5 0 }
-			#	margin_right = 5
-			#	size = { 70 25 }
-			#	align = left|nobaseline
-			#	datacontext = "[MapListOption.GetBuildingData.GetBuilding]"
-			#	raw_text = "#v [Building.GetState.GetStateRegion.GetStrategicRegion.GetName]#!"
-			#	parentanchor = vcenter
-			#	elide = right
-			#	#visible = "[MapListOption.GetBuildingData.GetBuilding.GetBuildingType.IsMilitaryBuilding]"
-			#}
-            ###  Uboy.UI.informative_map_list END
+            Uboy_UI_Informative_map_list_statetrait_value = {}
+            ### Uboy.UI.informative_map_list END
 
 			textbox = {
 				margin = { 5 0 }
@@ -2276,13 +2239,7 @@ types map_list_panel_types {
 		}
 
         ### Uboy.UI.informative_map_list
-		sort_button = {
-			align = hcenter|nobaseline
-			text = "TRAITS"
-            tooltip = "SORT_TRAITS_TOOLTIP"
-			size = { 70 20 }
-			onclick = "[MapListPanel.Sort('traits')]"
-		}
+		Uboy_UI_Informative_map_list_statetrait_top = {}
         ###  Uboy.UI.informative_map_list END
 
 		sort_button = {
