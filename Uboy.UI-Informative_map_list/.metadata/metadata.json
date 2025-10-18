@@ -1,0 +1,13 @@
+{
+  "name" : "Uboy.UI-Informative map list",
+  "id" : "uboy.ui.informativemaplist",
+  "version" : "1.0.0",
+  "supported_game_version" : "1.11.*",
+  "picture": "thumbnail.png",
+  "short_description" : "show more information on map list panel",
+  "tags" : ["Utilities", "UI"],
+  "relationships" : [],
+  "game_custom_data" : {
+    "multiplayer_synchronized" : true
+  }
+}
